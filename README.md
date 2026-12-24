@@ -13,13 +13,32 @@ The three ways AI short videos usually fail: the character looks different in ev
 - **提示词硬参数化**：每个形容词换算成坐标、百分比、秒数。换算不出的词，删掉。
 - **UGC 真人感 7 步**：台词 → 参考照反推 → 定妆母图 → 分镜 → 首帧 → 生成审片 → 剪辑，带货口播不像影楼广告。
 - **验收门流水线**：分段生成、尾帧衔接、抽帧验收，不过门不进下一步，哪段崩只重做哪段。
-- **纯方法论，零依赖**：全部是 Markdown 技能文件，任何支持 Skill / 系统提示词的 Agent 都能用；量测只用 ffmpeg/ffprobe。
+- **方法论 + 小工具，零依赖**：技能是 Markdown 文件，任何支持 Skill / 系统提示词的 Agent 都能用；附带纯标准库的提示词生成工具，量测只用 ffmpeg/ffprobe。
+
+## 我们新增了什么 / What's New in This Integration
+
+市面上的同类分享大多是单个 skill 各管一段：锁脸的只讲锁脸、写提示词的只讲提示词，中间怎么衔接靠自己摸。这个整合包新增的是把它们打通成一条能直接跑的链路，并补上原分享里没有的工具：
+
+- **四技能打通一条流水线**：锁脸资产库 → 硬参数化提示词 → UGC 七步 / 分段验收，上一环的产出（资产图、锚点、尾帧）直接是下一环的输入，顺序和验收门都写死了，不用自己拼。
+- **提示词生成工具 `tools/prompt_builder.py`**（本包原创，纯标准库零依赖）：输入人物锚点、场景、动作、时长，自动输出带坐标/百分比/秒数的结构化提示词——时长自动切 ≤10 秒分段并标注尾帧衔接，景别预设（全身/中景/特写）自动换算面部占比、眼线位置、眨眼间隔；附带逐帧验收清单。支持参数式、交互式和 JSON 输出。
+- **中英双语 README + 可直接改的示例**：手势舞、UGC 带货两个完整示例，换题材改锚点就能用。
+
+Most existing shares cover one stage each. This pack's addition is the joined-up pipeline — each stage's output feeds the next — plus an original prompt-builder tool, bilingual docs, and ready-to-adapt examples.
 
 ## 快速开始 / Quick Start
 
 1. 把 `skills/` 下四个 `SKILL.md` 装进你的 Agent（或拼进系统提示词）。
 2. 第一次做人物：先跑 `skills/character-lock` 建角色资产库，验收通过再往下。
-3. 写提示词时套 `skills/measurable-prompt` 的参数化规则。
+3. 写提示词时套 `skills/measurable-prompt` 的参数化规则，或直接用工具生成：
+
+```bash
+python3 tools/prompt_builder.py --example          # 内置手势舞示例（30秒自动切3段）
+python3 tools/prompt_builder.py --interactive      # 交互式一步步填
+python3 tools/prompt_builder.py \
+  --character "25yo East Asian woman, long straight black hair, mole under left eye" \
+  --scene "bright living room" --action "gesture dance" --duration 10
+```
+
 4. 带货口播走 `skills/ugc-video` 七步；长片/故事片走 `skills/acceptance-pipeline` 分段验收。
 5. 参考 `examples/` 里的示例提示词改成你的题材。
 
@@ -32,6 +51,8 @@ skills/
 examples/
   gesture-dance.md       # 示例：手势舞人物母版 + 分段提示词
   ugc-product.md         # 示例：UGC 带货口播分镜
+tools/
+  prompt_builder.py      # 提示词生成工具：锚点/场景/动作/时长 → 硬参数化提示词+验收清单
 ```
 
 ## 示例流程 / Example Flow
