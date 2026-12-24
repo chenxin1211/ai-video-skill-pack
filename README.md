@@ -1,11 +1,11 @@
 # AI Video Skill Pack · AI 短视频全流程技能包
 
-> 一套给 AI Agent 用的短视频生产技能：**锁脸人物一致性 + 提示词硬参数化 + UGC 带货口播 + 分段验收流水线**。
-> A skill pack for AI agents that produce short videos: character consistency, measurable prompts, UGC talking-head ads, and a gated acceptance pipeline.
+> 一套给 AI Agent 用的短视频生产技能：**锁脸人物一致性 + 提示词硬参数化 + UGC 带货口播 + 分段验收流水线 + 抖音带货测 ROI**。
+> A skill pack for AI agents that produce short videos: character consistency, measurable prompts, UGC talking-head ads, a gated acceptance pipeline, and Douyin commerce ROI testing.
 
-做 AI 短视频最常见的三个崩法：人物每条视频长得不一样、提示词写得像散文导致画面乱晃、生成完才发现脸崩了整条重做。这个技能包把四套实战方法整合一条流水线，专治这三件事。
+做 AI 短视频最常见的三个崩法：人物每条视频长得不一样、提示词写得像散文导致画面乱晃、生成完才发现脸崩了整条重做。这个技能包把五套实战方法整合一条流水线，专治这三件事。
 
-The three ways AI short videos usually fail: the character looks different in every clip, prose-like prompts make the camera drift, and face glitches are only caught after full generation. This pack merges four field-tested methods into one pipeline that fixes all three.
+The three ways AI short videos usually fail: the character looks different in every clip, prose-like prompts make the camera drift, and face glitches are only caught after full generation. This pack merges five field-tested methods into one pipeline that fixes all three.
 
 ## 亮点 / Highlights
 
@@ -20,7 +20,7 @@ The three ways AI short videos usually fail: the character looks different in ev
 
 市面上的同类分享大多是单个 skill 各管一段：锁脸的只讲锁脸、写提示词的只讲提示词，中间怎么衔接靠自己摸。这个整合包新增的是把它们打通成一条能直接跑的链路，并补上原分享里没有的工具：
 
-- **四技能打通一条流水线**：锁脸资产库 → 硬参数化提示词 → UGC 七步 / 分段验收，上一环的产出（资产图、锚点、尾帧）直接是下一环的输入，顺序和验收门都写死了，不用自己拼。
+- **五技能打通一条流水线**：锁脸资产库 → 硬参数化提示词 → UGC 七步 / 分段验收 → 抖音带货测 ROI，上一环的产出（资产图、锚点、尾帧）直接是下一环的输入，顺序和验收门都写死了，不用自己拼。
 - **提示词生成工具 `tools/prompt_builder.py`**（本包原创，纯标准库零依赖）：输入人物锚点、场景、动作、时长，自动输出带坐标/百分比/秒数的结构化提示词——时长自动切 ≤10 秒分段并标注尾帧衔接，景别预设（全身/中景/特写）自动换算面部占比、眼线位置、眨眼间隔；附带逐帧验收清单。支持参数式、交互式和 JSON 输出。
 - **中英双语 README + 可直接改的示例**：手势舞、UGC 带货两个完整示例，换题材改锚点就能用。
 - **带货闭环补齐（2026-12-24）**：原四技能只管"把片子做出来"，新增 `skills/douyin-ai-commerce` 把选品→对标→锁外观→脚本→出片→测 ROI 串成完整链路，并原创 `tools/roi_gate.py`（纯标准库）：输入售价/净利/投流/成交额算保本 ROI 与放量/关停判定，输入台词/秒数校验 5.5–6.5 字/秒字速。
@@ -29,7 +29,7 @@ Most existing shares cover one stage each. This pack's addition is the joined-up
 
 ## 快速开始 / Quick Start
 
-1. 把 `skills/` 下四个 `SKILL.md` 装进你的 Agent（或拼进系统提示词）。
+1. 把 `skills/` 下五个 `SKILL.md` 装进你的 Agent（或拼进系统提示词）。
 2. 第一次做人物：先跑 `skills/character-lock` 建角色资产库，验收通过再往下。
 3. 写提示词时套 `skills/measurable-prompt` 的参数化规则，或直接用工具生成：
 
@@ -76,7 +76,7 @@ This pack is **not an AI model and is not tied to any vendor**. The skills are M
 ### 前置条件 / Prerequisites
 
 - 用法一：一个支持 Skill 或项目规则文件的 Agent（如 Muse、Cursor、Codex）。
-- 用法二：任意能聊天的 AI，零安装；建议用上下文较长的模型，四个技能全文一次喂完不截断。
+- 用法二：任意能聊天的 AI，零安装；建议用上下文较长的模型，五个技能全文一次喂完不截断。
 - 用法三：本机装有 Python 3（`python3 --version` 能输出版本号即可），工具零第三方依赖。
 - 三种用法最后都要接一个 AI 图片/视频生成工具出片；本包负责"怎么指挥"，不负责生成本身。
 
@@ -125,7 +125,7 @@ AI：已就绪。
 AI：<按规范输出带坐标/百分比/秒数的提示词>
 ```
 
-把 AI 输出的提示词复制到你的视频生成工具里生成即可。想换技能就开新对话、粘贴另一份 `SKILL.md`；四个技能也可以拼在一起一次粘贴，让 AI 按流水线顺序执行。
+把 AI 输出的提示词复制到你的视频生成工具里生成即可。想换技能就开新对话、粘贴另一份 `SKILL.md`；五个技能也可以拼在一起一次粘贴，让 AI 按流水线顺序执行。
 
 ### 用法三：本地工具生成提示词（不依赖聊天 AI）
 
@@ -161,8 +161,8 @@ python3 tools/prompt_builder.py \
 **生成的提示词放进视频工具效果不好？**
 先查三件事：机位有没有写死（固定机位/焦距）、动作幅度有没有给上限百分比、负面词有没有带上（变形手、多余手指、脸部漂移等）。参数化提示词的价值在可复现，一次只改一个参数对比效果，不要整段重写。
 
-**四个技能必须全用吗？**
-不用。只写提示词就用 measurable-prompt（或本地工具）；只做带货口播用 ugc-video；人物要长期复用才需要 character-lock 建库；长片才需要 acceptance-pipeline 分段验收。
+**五个技能必须全用吗？**
+不用。只写提示词就用 measurable-prompt（或本地工具）；只做带货口播用 ugc-video；人物要长期复用才需要 character-lock 建库；长片才需要 acceptance-pipeline 分段验收；抖音带货选品和测 ROI 用 douyin-ai-commerce。
 
 ## 示例流程 / Example Flow
 
