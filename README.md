@@ -55,6 +55,111 @@ tools/
   prompt_builder.py      # 提示词生成工具：锚点/场景/动作/时长 → 硬参数化提示词+验收清单
 ```
 
+## 怎么用 / How to Use
+
+先说清：**这个包不是一个 AI 模型，也不绑定任何一家**。技能本体是 Markdown 文件（`skills/*/SKILL.md`），本质是写给 AI 的操作规范；`tools/prompt_builder.py` 是本地小工具，只负责生成提示词文本。所以放到哪个 AI 都能用，区别只是"喂"的方式不同。下面三种用法任选一种，也可以混着用。
+
+This pack is **not an AI model and is not tied to any vendor**. The skills are Markdown files — operating rules written for an AI — and `tools/prompt_builder.py` is a local tool that only generates prompt text. It works with any AI; only the way you feed it in differs. Pick one of the three ways below, or mix them.
+
+### 适配表 / Compatibility
+
+| 你用的 AI / Your AI | 用法 / How | 说明 / Notes |
+| --- | --- | --- |
+| Muse、Cursor、Codex 等支持 Skill / 规则文件的 Agent | 用法一：装进技能目录或项目规则 | 一次装好，之后直接下指令调用 |
+| ChatGPT、Claude、Gemini、豆包、Kimi 等通用聊天 AI | 用法二：粘贴 SKILL.md 全文 | 不用装任何东西，复制粘贴就能用 |
+| 任意 AI 视频生成工具（即梦、可灵、Runway、Seedance 等） | 用法三：本地工具生成提示词再粘贴 | 工具只出提示词文本，生成环节用你顺手的平台 |
+
+### 前置条件 / Prerequisites
+
+- 用法一：一个支持 Skill 或项目规则文件的 Agent（如 Muse、Cursor、Codex）。
+- 用法二：任意能聊天的 AI，零安装；建议用上下文较长的模型，四个技能全文一次喂完不截断。
+- 用法三：本机装有 Python 3（`python3 --version` 能输出版本号即可），工具零第三方依赖。
+- 三种用法最后都要接一个 AI 图片/视频生成工具出片；本包负责"怎么指挥"，不负责生成本身。
+
+### 用法一：Muse / Agent 类（装成技能）
+
+把 `skills/` 下需要的技能文件夹复制进你的 Agent 的技能目录（具体路径以各工具文档为准；没有技能目录的，把 `SKILL.md` 内容并入项目规则文件如 `AGENTS.md` / `.muserules` 也一样）：
+
+```bash
+git clone https://github.com/chenxin1211/ai-video-skill-pack.git
+cp -r ai-video-skill-pack/skills/* <你的Agent技能目录>/
+```
+
+装好后直接用自然语言调用，Agent 会按技能规范执行：
+
+```text
+用 character-lock 给这个人物建角色资产库：25岁东亚女性，长直黑发，左眼下小痣，
+黑方领长袖+高腰牛仔裤。先出正面特写给我验收。
+```
+
+```text
+按 measurable-prompt 把这句改成硬参数化提示词：「美女在客厅跳手势舞，镜头别晃」
+```
+
+### 用法二：通用聊天 AI（复制粘贴，零安装）
+
+1. 打开需要的 `skills/<技能名>/SKILL.md`，全文复制。
+2. 粘贴到 ChatGPT / Claude / Gemini / 豆包 / Kimi 的**系统提示词**（有自定义指令/GPTs/智能体设置的地方）；没有系统提示入口的，就作为**第一条消息**发出，并在开头加一句："以下是我给你的操作规范，请严格按它执行，收到回复'已就绪'。"
+3. AI 回复就绪后，再发你的具体需求，把人物锚点等信息填进模板。
+
+完整对话示例（以 measurable-prompt 为例）：
+
+```text
+你：以下是我的操作规范，请严格按它执行，收到回复"已就绪"。
+    <粘贴 skills/measurable-prompt/SKILL.md 全文>
+
+AI：已就绪。
+
+你：按规范帮我写一条视频提示词：
+    - 人物锚点：25岁东亚女性，长直黑发，左眼下小痣
+    - 服装：黑方领长袖上衣 + 高腰牛仔裤
+    - 场景：明亮客厅，沙发和落地灯在背景
+    - 动作：手势舞，幅度克制
+    - 时长：10秒，竖屏 9:16
+    输出提示词正文 + 负面词 + 验收清单。
+
+AI：<按规范输出带坐标/百分比/秒数的提示词>
+```
+
+把 AI 输出的提示词复制到你的视频生成工具里生成即可。想换技能就开新对话、粘贴另一份 `SKILL.md`；四个技能也可以拼在一起一次粘贴，让 AI 按流水线顺序执行。
+
+### 用法三：本地工具生成提示词（不依赖聊天 AI）
+
+`tools/prompt_builder.py` 在本机运行，把锚点信息直接算成硬参数化提示词，生成的文本粘贴到任意 AI 视频生成工具（即梦、可灵、Runway、Seedance 等）使用：
+
+```bash
+# 1) 先看内置示例长什么样（30秒自动切3段）
+python3 tools/prompt_builder.py --example
+
+# 2) 交互式：一步步问你填锚点/场景/动作/时长
+python3 tools/prompt_builder.py --interactive
+
+# 3) 参数式：一次给全（景别 full/medium/closeup 自动换算占比与眼线）
+python3 tools/prompt_builder.py \
+  --character "25yo East Asian woman, long straight black hair, mole under left eye" \
+  --wardrobe "black square-neck top, high-waist jeans" \
+  --scene "bright living room" \
+  --action "gesture dance, restrained amplitude" \
+  --duration 30 --shot full --aspect 9:16 \
+  --out prompt.txt
+```
+
+输出包含每段的提示词正文、负面词、尾帧衔接标注和逐帧验收清单；加 `--json` 可输出 JSON 方便接自己的脚本。全部参数见 `python3 tools/prompt_builder.py --help`。
+
+### 常见问题 / FAQ
+
+**人物总是漂移、每条视频脸不一样怎么办？**
+别只喂一张照片。先按 `skills/character-lock` 建六类资产库（尤其七角度转面和面部微距），生成时把资产图和文字锚点一起给模型；文字与参考图冲突时以参考图为准。验收时抽首/中/尾帧对资产库，漂了只重做那一段，不要整条推倒。
+
+**时长超过 10 秒怎么办？**
+不要一条提示词硬拉长。按 `skills/acceptance-pipeline` 切成 ≤10 秒的分段逐段生成，上一段的尾帧作为下一段的首帧参考衔接；`prompt_builder.py` 输入总时长会自动帮你切段并标注衔接点。
+
+**生成的提示词放进视频工具效果不好？**
+先查三件事：机位有没有写死（固定机位/焦距）、动作幅度有没有给上限百分比、负面词有没有带上（变形手、多余手指、脸部漂移等）。参数化提示词的价值在可复现，一次只改一个参数对比效果，不要整段重写。
+
+**四个技能必须全用吗？**
+不用。只写提示词就用 measurable-prompt（或本地工具）；只做带货口播用 ugc-video；人物要长期复用才需要 character-lock 建库；长片才需要 acceptance-pipeline 分段验收。
+
 ## 示例流程 / Example Flow
 
 一条 30 秒带货口播：
