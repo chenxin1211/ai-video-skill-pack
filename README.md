@@ -13,6 +13,7 @@ The three ways AI short videos usually fail: the character looks different in ev
 - **提示词硬参数化**：每个形容词换算成坐标、百分比、秒数。换算不出的词，删掉。
 - **UGC 真人感 7 步**：台词 → 参考照反推 → 定妆母图 → 分镜 → 首帧 → 生成审片 → 剪辑，带货口播不像影楼广告。
 - **验收门流水线**：分段生成、尾帧衔接、抽帧验收，不过门不进下一步，哪段崩只重做哪段。
+- **抖音带货测 ROI**（2026-12-24 新增）：选品避雷、三级卖点、前3秒钩子、3图锁外观、合规自检、100–300元小额测的保本 ROI 门禁，附 `tools/roi_gate.py` 计算器（保本 ROI + 口播字速校验）。
 - **方法论 + 小工具，零依赖**：技能是 Markdown 文件，任何支持 Skill / 系统提示词的 Agent 都能用；附带纯标准库的提示词生成工具，量测只用 ffmpeg/ffprobe。
 
 ## 我们新增了什么 / What's New in This Integration
@@ -22,6 +23,7 @@ The three ways AI short videos usually fail: the character looks different in ev
 - **四技能打通一条流水线**：锁脸资产库 → 硬参数化提示词 → UGC 七步 / 分段验收，上一环的产出（资产图、锚点、尾帧）直接是下一环的输入，顺序和验收门都写死了，不用自己拼。
 - **提示词生成工具 `tools/prompt_builder.py`**（本包原创，纯标准库零依赖）：输入人物锚点、场景、动作、时长，自动输出带坐标/百分比/秒数的结构化提示词——时长自动切 ≤10 秒分段并标注尾帧衔接，景别预设（全身/中景/特写）自动换算面部占比、眼线位置、眨眼间隔；附带逐帧验收清单。支持参数式、交互式和 JSON 输出。
 - **中英双语 README + 可直接改的示例**：手势舞、UGC 带货两个完整示例，换题材改锚点就能用。
+- **带货闭环补齐（2026-12-24）**：原四技能只管"把片子做出来"，新增 `skills/douyin-ai-commerce` 把选品→对标→锁外观→脚本→出片→测 ROI 串成完整链路，并原创 `tools/roi_gate.py`（纯标准库）：输入售价/净利/投流/成交额算保本 ROI 与放量/关停判定，输入台词/秒数校验 5.5–6.5 字/秒字速。
 
 Most existing shares cover one stage each. This pack's addition is the joined-up pipeline — each stage's output feeds the next — plus an original prompt-builder tool, bilingual docs, and ready-to-adapt examples.
 
@@ -48,11 +50,13 @@ skills/
   measurable-prompt/     # 提示词硬参数化：坐标/百分比/秒数
   ugc-video/             # 真人感 UGC 带货口播 7 步
   acceptance-pipeline/   # 分段生成 + 验收门流水线
+  douyin-ai-commerce/    # 抖音带货：选品/三级卖点/钩子/合规/测ROI
 examples/
   gesture-dance.md       # 示例：手势舞人物母版 + 分段提示词
   ugc-product.md         # 示例：UGC 带货口播分镜
 tools/
   prompt_builder.py      # 提示词生成工具：锚点/场景/动作/时长 → 硬参数化提示词+验收清单
+  roi_gate.py            # 保本ROI门禁 + 口播字速校验（--price 59 --net-profit 20）
 ```
 
 ## 怎么用 / How to Use
@@ -183,6 +187,7 @@ python3 tools/prompt_builder.py \
 - Frio99/muse-ugc-skills（MIT）— UGC 七步流程：https://github.com/Frio99/muse-ugc-skills
 - X @LiEvancool 的 Muse AI 视频教程系列 — 拆爆款→母版→批量主线
 - X @tubufanX、Wake 的公开帖 — 角色资产库与分段验收思路
+- X @leaf_sanren 长文 + AllenZhan0707/douyin-ai-ecommerce-skill（MIT）— 抖音带货三级卖点/8套结构/测ROI 方法：https://github.com/AllenZhan0707/douyin-ai-ecommerce-skill
 
 ## License
 
