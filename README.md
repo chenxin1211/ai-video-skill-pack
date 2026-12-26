@@ -23,7 +23,7 @@ The three ways AI short videos usually fail: the character looks different in ev
 
 市面上的同类分享大多是单个 skill 各管一段：锁脸的只讲锁脸、写提示词的只讲提示词，中间怎么衔接靠自己摸。这个整合包新增的是把它们打通成一条能直接跑的链路，并补上原分享里没有的工具：
 
-- **五技能打通一条流水线**：锁脸资产库 → 硬参数化提示词 → UGC 七步 / 分段验收 → 抖音带货测 ROI，上一环的产出（资产图、锚点、尾帧）直接是下一环的输入，顺序和验收门都写死了，不用自己拼。
+- **八技能打通一条流水线**：锁脸资产库 → 硬参数化提示词 → UGC 七步 / 真人感检查 / 分段验收 → 抖音带货测 ROI，叙事动画与无脸讲解各有专线，上一环的产出（资产图、锚点、尾帧）直接是下一环的输入，顺序和验收门都写死了，不用自己拼。
 - **提示词生成工具 `tools/prompt_builder.py`**（本包原创，纯标准库零依赖）：输入人物锚点、场景、动作、时长，自动输出带坐标/百分比/秒数的结构化提示词——时长自动切 ≤10 秒分段并标注尾帧衔接，景别预设（全身/中景/特写）自动换算面部占比、眼线位置、眨眼间隔；附带逐帧验收清单。支持参数式、交互式和 JSON 输出。
 - **中英双语 README + 可直接改的示例**：手势舞、UGC 带货两个完整示例，换题材改锚点就能用。
 - **讲解线补齐（2026-12-26）**：原七技能全是生成式人物/带货/叙事，缺无脸科普与毕设演示这类「文字数字必须准」的确定性代码视频。新增 `skills/explainer-video`（生成 vs 代码渲染判定、风格选型表、关键帧重叠/安全边距门禁，方法论源 doorlessai/explainer-video MIT 6.4k星，未复制其模板代码）；原创 `tools/style_router.py`（纯标准库）：按题材输出风格族、概念节拍数与五道验收门，支持 `--json`。
@@ -137,7 +137,7 @@ AI：已就绪。
 AI：<按规范输出带坐标/百分比/秒数的提示词>
 ```
 
-把 AI 输出的提示词复制到你的视频生成工具里生成即可。想换技能就开新对话、粘贴另一份 `SKILL.md`；七个技能也可以拼在一起一次粘贴，让 AI 按流水线顺序执行。
+把 AI 输出的提示词复制到你的视频生成工具里生成即可。想换技能就开新对话、粘贴另一份 `SKILL.md`；八个技能也可以拼在一起一次粘贴，让 AI 按流水线顺序执行。
 
 ### 用法三：本地工具生成提示词（不依赖聊天 AI）
 
@@ -173,8 +173,8 @@ python3 tools/prompt_builder.py \
 **生成的提示词放进视频工具效果不好？**
 先查三件事：机位有没有写死（固定机位/焦距）、动作幅度有没有给上限百分比、负面词有没有带上（变形手、多余手指、脸部漂移等）。参数化提示词的价值在可复现，一次只改一个参数对比效果，不要整段重写。
 
-**七个技能必须全用吗？**
-不用。只写提示词就用 measurable-prompt（或本地工具）；只做带货口播用 ugc-video；人物要长期复用才需要 character-lock 建库；长片才需要 acceptance-pipeline 分段验收；抖音带货选品和测 ROI 用 douyin-ai-commerce；讲故事的动画短片用 animated-short-film；视频太完美像广告用 ugc-realism 先扫一遍。
+**八个技能必须全用吗？**
+不用。只写提示词就用 measurable-prompt（或本地工具）；只做带货口播用 ugc-video；人物要长期复用才需要 character-lock 建库；长片才需要 acceptance-pipeline 分段验收；抖音带货选品和测 ROI 用 douyin-ai-commerce；讲故事的动画短片用 animated-short-film；视频太完美像广告用 ugc-realism 先扫一遍；科普讲解、毕设演示这类文字数字必须准的，用 explainer-video 走代码渲染。
 
 ## 示例流程 / Example Flow
 
@@ -196,6 +196,7 @@ python3 tools/prompt_builder.py \
 
 本包为原创整合重写，方法灵感来自以下公开分享（非商用协议内容仅提炼通用方法，未复制文本）：
 
+- doorlessai/explainer-video（MIT）— 无脸讲解代码视频的风格选型与门禁思路：https://github.com/doorlessai/explainer-video
 - ESRHENG/ai-ugc-realism-skill（MIT）— UGC 真人感六规则/十块提示词思路：https://github.com/ESRHENG/ai-ugc-realism-skill
 - Frio99/muse-ugc-skills（MIT）— UGC 七步流程：https://github.com/Frio99/muse-ugc-skills
 - X @LiEvancool 的 Muse AI 视频教程系列 — 拆爆款→母版→批量主线
