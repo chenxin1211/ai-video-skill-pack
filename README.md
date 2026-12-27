@@ -1,11 +1,11 @@
 # AI Video Skill Pack · AI 短视频全流程技能包
 
-> 一套给 AI Agent 用的短视频生产技能：**锁脸人物一致性 + 提示词硬参数化 + UGC 带货口播 + 分段验收流水线 + 抖音带货测 ROI + 叙事动画短片 + UGC 真人感 + 无脸讲解代码视频 + 证据型提示词选型**。
-> A skill pack for AI agents that produce short videos: character consistency, measurable prompts, UGC talking-head ads, a gated acceptance pipeline, Douyin commerce ROI testing, narrative animated shorts, photorealistic UGC realism, faceless explainer code-video, and evidence-based prompt-case selection.
+> 一套给 AI Agent 用的短视频生产技能：**锁脸人物一致性 + 提示词硬参数化 + UGC 带货口播 + 分段验收流水线 + 抖音带货测 ROI + 叙事动画短片 + UGC 真人感 + 无脸讲解代码视频 + 证据型提示词选型 + 7 秒发布钩子片**。
+> A skill pack for AI agents that produce short videos: character consistency, measurable prompts, UGC talking-head ads, a gated acceptance pipeline, Douyin commerce ROI testing, narrative animated shorts, photorealistic UGC realism, faceless explainer code-video, and evidence-based prompt-case selection, and 7-second launch hook films.
 
-做 AI 短视频最常见的三个崩法：人物每条视频长得不一样、提示词写得像散文导致画面乱晃、生成完才发现脸崩了整条重做。这个技能包把九套实战方法整合一条流水线，专治这三件事。
+做 AI 短视频最常见的三个崩法：人物每条视频长得不一样、提示词写得像散文导致画面乱晃、生成完才发现脸崩了整条重做。这个技能包把十套实战方法整合一条流水线，专治这三件事。
 
-The three ways AI short videos usually fail: the character looks different in every clip, prose-like prompts make the camera drift, and face glitches are only caught after full generation. This pack merges nine field-tested methods into one pipeline that fixes all three.
+The three ways AI short videos usually fail: the character looks different in every clip, prose-like prompts make the camera drift, and face glitches are only caught after full generation. This pack merges ten field-tested methods into one pipeline that fixes all three.
 
 ## 亮点 / Highlights
 
@@ -18,16 +18,18 @@ The three ways AI short videos usually fail: the character looks different in ev
 - **UGC 真人感**（2026-12-25 新增）：六处不完美规则（不表演/拍摄者犯错/生活痕外观/活背景/房间声/角色表锁身份）+ 十块提示词，治「太完美像广告」；附 `tools/realism_linter.py` 生成前扫美颜词/表演词/缺块。
 - **无脸讲解代码视频**（2026-12-26 新增）：文字/数字/图表要准确时不用 AI 生成、改走 Three.js/Canvas 确定性渲染，7 种题材风格族选型（数学/新闻/科学/案件/工程/产品/尺度），附 `tools/style_router.py` 风格路由+五道门禁清单。
 - **证据型提示词选型**（2026-12-27 新增）：网上爆款提示词先溯源原帖、看跨模型复测与翻车记录，再套模板只改方括号槽位，热度不算证据；附 `tools/case_gate.py` 案例评分门（出处/模型/复测/坑/槽位五项打分，退出码可接流水线）。
+- **7 秒发布钩子片**（2026-12-28 新增）：网站/App/GitHub 项目发布片，品牌单先行、logo 居中锚点、场景先快后慢切、名称落版，附竖屏 9:16 改造与 `tools/brand_gate.py` 品牌门禁（名称/logo/品牌色/截图/版权/闪烁/音频声明，退出码 0/1/2）。
 - **方法论 + 小工具，零依赖**：技能是 Markdown 文件，任何支持 Skill / 系统提示词的 Agent 都能用；附带纯标准库的提示词生成工具，量测只用 ffmpeg/ffprobe。
 
 ## 我们新增了什么 / What's New in This Integration
 
 市面上的同类分享大多是单个 skill 各管一段：锁脸的只讲锁脸、写提示词的只讲提示词，中间怎么衔接靠自己摸。这个整合包新增的是把它们打通成一条能直接跑的链路，并补上原分享里没有的工具：
 
-- **九技能打通一条流水线**：锁脸资产库 → 硬参数化提示词 → UGC 七步 / 真人感检查 / 分段验收 → 抖音带货测 ROI，叙事动画与无脸讲解各有专线，上一环的产出（资产图、锚点、尾帧）直接是下一环的输入，顺序和验收门都写死了，不用自己拼。
+- **十技能打通一条流水线**：锁脸资产库 → 硬参数化提示词 → UGC 七步 / 真人感检查 / 分段验收 → 抖音带货测 ROI，叙事动画与无脸讲解各有专线，上一环的产出（资产图、锚点、尾帧）直接是下一环的输入，顺序和验收门都写死了，不用自己拼。
 - **提示词生成工具 `tools/prompt_builder.py`**（本包原创，纯标准库零依赖）：输入人物锚点、场景、动作、时长，自动输出带坐标/百分比/秒数的结构化提示词——时长自动切 ≤10 秒分段并标注尾帧衔接，景别预设（全身/中景/特写）自动换算面部占比、眼线位置、眨眼间隔；附带逐帧验收清单。支持参数式、交互式和 JSON 输出。
 - **中英双语 README + 可直接改的示例**：手势舞、UGC 带货两个完整示例，换题材改锚点就能用。
 - **讲解线补齐（2026-12-26）**：原七技能全是生成式人物/带货/叙事，缺无脸科普与毕设演示这类「文字数字必须准」的确定性代码视频。新增 `skills/explainer-video`（生成 vs 代码渲染判定、风格选型表、关键帧重叠/安全边距门禁，方法论源 doorlessai/explainer-video MIT 6.4k星，未复制其模板代码）；原创 `tools/style_router.py`（纯标准库）：按题材输出风格族、概念节拍数与五道验收门，支持 `--json`。
+- **发布片补齐（2026-12-28）**：原九技能管人物/带货/讲解/选型，缺给自己产品做发布宣传片的版式。新增 `skills/viral-hook-launch`（品牌单先行→logo 锚点→快慢切→落版→逐场景联系表验收，方法论源 atharvamhaske/viral-hook-launch MIT 321星，未复制其 Remotion 模板代码）；原创增量：竖屏 9:16 改造规则 + `tools/brand_gate.py`（纯标准库）渲染前查品牌单完整性与版权/闪烁/音频声明。
 - **证据门补齐（2026-12-27）**：原八技能管「怎么做」，缺「网上的爆款提示词能不能抄」的判定。新增 `skills/seedance-evidence`（溯源原帖→看复测/翻车→只改槽位→接硬参数与锁脸，方法论源 LearnPrompt/awesome-seedance 2.9k星，代码 MIT/整理 CC BY 4.0，未复制其案例提示词）；原创 `tools/case_gate.py`（纯标准库）：出处30+模型15+复测30+坑15+槽位10 五项评分，≥80 套模板/50–79 小样先测/<50 只当灵感，退出码 0/1/2 可做流水线门禁，支持 `--json`。
 - **真人感补齐（2026-12-25）**：原 ugc-video 管口播流程，缺「为什么看着假」的诊断。新增 `skills/ugc-realism`（六规则+十块提示词，与 character-lock 角色表打通）；原创 `tools/realism_linter.py`（纯标准库）：生成前自动扫美颜词、表演词与缺失的真人感模块，`--json` 可接流水线，退出码可做验收门。
 - **叙事线补齐（2026-12-25）**：原五技能偏带货/口播，缺讲故事的动画短片。新增 `skills/animated-short-film`（画幅锁、故事圣经、N+1 关键帧衔接），并与 character-lock / measurable-prompt / acceptance-pipeline 打通；原创 `tools/scene_planner.py`（纯标准库）：输入时长/画幅算场次与关键帧数、输出画幅锁提示词与逐阶段验收清单，支持 `--json`。
@@ -37,7 +39,7 @@ Most existing shares cover one stage each. This pack's addition is the joined-up
 
 ## 快速开始 / Quick Start
 
-1. 把 `skills/` 下九个 `SKILL.md` 装进你的 Agent（或拼进系统提示词）。
+1. 把 `skills/` 下十个 `SKILL.md` 装进你的 Agent（或拼进系统提示词）。
 2. 第一次做人物：先跑 `skills/character-lock` 建角色资产库，验收通过再往下。
 3. 写提示词时套 `skills/measurable-prompt` 的参数化规则，或直接用工具生成：
 
@@ -63,6 +65,7 @@ skills/
   ugc-realism/           # UGC真人感：六规则+十块提示词
   explainer-video/       # 无脸讲解：代码渲染选型+风格族+门禁
   seedance-evidence/     # 证据型选型：溯源案例+复测+只改槽位
+  viral-hook-launch/     # 7秒发布片：品牌单+logo锚点+快慢切+落版
 examples/
   gesture-dance.md       # 示例：手势舞人物母版 + 分段提示词
   ugc-product.md         # 示例：UGC 带货口播分镜
@@ -73,6 +76,7 @@ tools/
   realism_linter.py      # 真人感提示词检查（--prompt "..." / --file / --json）
   style_router.py        # 讲解视频风格路由（--topic math --aspect 9:16 --duration 60）
   case_gate.py           # 爆款案例证据评分门（--source-url/--retests/--pitfalls/--slots）
+  brand_gate.py          # 发布片品牌门禁（--name/--logo/--color/--rights-owned）
 ```
 
 ## 怎么用 / How to Use
@@ -92,7 +96,7 @@ This pack is **not an AI model and is not tied to any vendor**. The skills are M
 ### 前置条件 / Prerequisites
 
 - 用法一：一个支持 Skill 或项目规则文件的 Agent（如 Muse、Cursor、Codex）。
-- 用法二：任意能聊天的 AI，零安装；建议用上下文较长的模型，九个技能全文一次喂完不截断。
+- 用法二：任意能聊天的 AI，零安装；建议用上下文较长的模型，十个技能全文一次喂完不截断。
 - 用法三：本机装有 Python 3（`python3 --version` 能输出版本号即可），工具零第三方依赖。
 - 三种用法最后都要接一个 AI 图片/视频生成工具出片；本包负责"怎么指挥"，不负责生成本身。
 
@@ -141,7 +145,7 @@ AI：已就绪。
 AI：<按规范输出带坐标/百分比/秒数的提示词>
 ```
 
-把 AI 输出的提示词复制到你的视频生成工具里生成即可。想换技能就开新对话、粘贴另一份 `SKILL.md`；九个技能也可以拼在一起一次粘贴，让 AI 按流水线顺序执行。
+把 AI 输出的提示词复制到你的视频生成工具里生成即可。想换技能就开新对话、粘贴另一份 `SKILL.md`；十个技能也可以拼在一起一次粘贴，让 AI 按流水线顺序执行。
 
 ### 用法三：本地工具生成提示词（不依赖聊天 AI）
 
@@ -177,8 +181,8 @@ python3 tools/prompt_builder.py \
 **生成的提示词放进视频工具效果不好？**
 先查三件事：机位有没有写死（固定机位/焦距）、动作幅度有没有给上限百分比、负面词有没有带上（变形手、多余手指、脸部漂移等）。参数化提示词的价值在可复现，一次只改一个参数对比效果，不要整段重写。
 
-**九个技能必须全用吗？**
-不用。只写提示词就用 measurable-prompt（或本地工具）；只做带货口播用 ugc-video；人物要长期复用才需要 character-lock 建库；长片才需要 acceptance-pipeline 分段验收；抖音带货选品和测 ROI 用 douyin-ai-commerce；讲故事的动画短片用 animated-short-film；视频太完美像广告用 ugc-realism 先扫一遍；科普讲解、毕设演示这类文字数字必须准的，用 explainer-video 走代码渲染；抄网上爆款提示词前先用 seedance-evidence + case_gate.py 过证据门。
+**十个技能必须全用吗？**
+不用。只写提示词就用 measurable-prompt（或本地工具）；只做带货口播用 ugc-video；人物要长期复用才需要 character-lock 建库；长片才需要 acceptance-pipeline 分段验收；抖音带货选品和测 ROI 用 douyin-ai-commerce；讲故事的动画短片用 animated-short-film；视频太完美像广告用 ugc-realism 先扫一遍；科普讲解、毕设演示这类文字数字必须准的，用 explainer-video 走代码渲染；抄网上爆款提示词前先用 seedance-evidence + case_gate.py 过证据门；给自己产品做 7 秒发布片用 viral-hook-launch + brand_gate.py。
 
 ## 示例流程 / Example Flow
 
@@ -200,6 +204,7 @@ python3 tools/prompt_builder.py \
 
 本包为原创整合重写，方法灵感来自以下公开分享（非商用协议内容仅提炼通用方法，未复制文本）：
 
+- atharvamhaske/viral-hook-launch（MIT）— 7 秒发布片 logo 锚点/快慢切/品牌单思路：https://github.com/atharvamhaske/viral-hook-launch
 - LearnPrompt/awesome-seedance（代码 MIT / 整理 CC BY 4.0）— 溯源案例、跨模型复测与模板槽位的证据型选型思路：https://github.com/LearnPrompt/awesome-seedance
 - doorlessai/explainer-video（MIT）— 无脸讲解代码视频的风格选型与门禁思路：https://github.com/doorlessai/explainer-video
 - ESRHENG/ai-ugc-realism-skill（MIT）— UGC 真人感六规则/十块提示词思路：https://github.com/ESRHENG/ai-ugc-realism-skill
