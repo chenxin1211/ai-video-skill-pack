@@ -1,11 +1,58 @@
 # AI Video Skill Pack · AI 短视频全流程技能包
 
-> 一套给 AI Agent 用的短视频生产技能：**锁脸人物一致性 + 提示词硬参数化 + UGC 带货口播 + 分段验收流水线 + 抖音带货测 ROI + 叙事动画短片 + UGC 真人感 + 无脸讲解代码视频 + 证据型提示词选型 + 7 秒发布钩子片 + 真人口播剪辑 + 无脸火柴人视频**。
-> A skill pack for AI agents that produce short videos: character consistency, measurable prompts, UGC talking-head ads, a gated acceptance pipeline, Douyin commerce ROI testing, narrative animated shorts, photorealistic UGC realism, faceless explainer code-video, and evidence-based prompt-case selection, 7-second launch hook films, and talking-head editing, and faceless stickman video.
+![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
+![Skills](https://img.shields.io/badge/skills-12-blue.svg)
+![Tools](https://img.shields.io/badge/tools-9-orange.svg)
+![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)
+![Bilingual](https://img.shields.io/badge/docs-中文%20%2F%20English-lightgrey.svg)
 
-做 AI 短视频最常见的三个崩法：人物每条视频长得不一样、提示词写得像散文导致画面乱晃、生成完才发现脸崩了整条重做。这个技能包把十二套实战方法整合一条流水线，专治这三件事。
+**人物每条视频长得不一样、提示词像散文画面乱晃、生成完才发现脸崩整条重做——这个包专治这三件事。** 十二套实战方法打通成一条流水线，配九个零依赖小工具，装进任意 AI Agent 就能用，不绑定任何模型厂商。
 
-The three ways AI short videos usually fail: the character looks different in every clip, prose-like prompts make the camera drift, and face glitches are only caught after full generation. This pack merges twelve field-tested methods into one pipeline that fixes all three.
+**Same face in every clip, prompts with numbers instead of prose, and glitches caught per segment — not after full generation.** Twelve field-tested skills joined into one pipeline, plus nine zero-dependency tools. Works with any AI agent; not tied to any model vendor.
+
+```bash
+git clone https://github.com/chenxin1211/ai-video-skill-pack.git
+python3 ai-video-skill-pack/tools/prompt_builder.py --example   # 30 秒看它怎么切段出提示词
+```
+
+> 技能本体是 Markdown 文件：支持 Skill 的 Agent 直接装，通用聊天 AI 复制粘贴就能用，本地工具生成的提示词可粘到即梦 / 可灵 / Runway / Seedance 等任意视频工具。详见[怎么用](#怎么用--how-to-use)。
+>
+> The skills are plain Markdown: install them into a skill-capable agent, paste them into any chat AI, or generate prompts locally for Jimeng / Kling / Runway / Seedance. See [How to Use](#怎么用--how-to-use).
+
+**目录 / Contents**：[技能一览](#技能一览--skills) · [工具一览](#工具一览--tools) · [亮点](#亮点--highlights) · [我们新增了什么](#我们新增了什么--whats-new-in-this-integration) · [快速开始](#快速开始--quick-start) · [怎么用](#怎么用--how-to-use) · [示例流程](#示例流程--example-flow) · [来源与致谢](#来源与致谢--credits) · [License](#license)
+
+## 技能一览 / Skills
+
+| 技能 Skill | 一句话卖点 One-liner |
+| --- | --- |
+| [character-lock](skills/character-lock/SKILL.md) | 六类角色资产锁住同一张脸，转头侧脸不再靠猜 / Six asset types keep the same face across clips |
+| [measurable-prompt](skills/measurable-prompt/SKILL.md) | 形容词全换算成坐标/百分比/秒数，提示词可复现 / Every adjective becomes a coordinate, percent, or second |
+| [ugc-video](skills/ugc-video/SKILL.md) | 带货口播 7 步，从台词到剪辑不像影楼广告 / Seven steps from script to edit for talking-head ads |
+| [acceptance-pipeline](skills/acceptance-pipeline/SKILL.md) | 分段生成+验收门，哪段崩只重做哪段 / Gated segments; redo only the broken one |
+| [douyin-ai-commerce](skills/douyin-ai-commerce/SKILL.md) | 选品/钩子/合规/小额测 ROI，带货先算保本线 / Product pick, hook, compliance, break-even ROI gate |
+| [animated-short-film](skills/animated-short-film/SKILL.md) | 叙事动画：画幅锁+故事圣经+N+1 关键帧衔接 / Narrative shorts with aspect lock and match-cut keyframes |
+| [ugc-realism](skills/ugc-realism/SKILL.md) | 六处不完美治「太完美像广告」/ Six imperfections that kill the ad look |
+| [explainer-video](skills/explainer-video/SKILL.md) | 文字数字必须准时走代码渲染，不靠生成猜 / Deterministic code-rendered explainers |
+| [seedance-evidence](skills/seedance-evidence/SKILL.md) | 爆款提示词先溯源看复测，热度不算证据 / Trace viral prompts to source before copying |
+| [viral-hook-launch](skills/viral-hook-launch/SKILL.md) | 7 秒发布钩子片：logo 锚点+快慢切+落版 / Seven-second launch hook films |
+| [talking-head-edit](skills/talking-head-edit/SKILL.md) | 真人口播剪辑：听写定剪点+复听对字 / Edit real talking-head footage by transcript |
+| [stickman-video](skills/stickman-video/SKILL.md) | 无脸火柴人双引擎，日更零视频额度路线 / Faceless stickman, model or code engine |
+
+## 工具一览 / Tools
+
+九个原创工具，纯 Python 标准库、零依赖，退出码可接流水线门禁。Nine original tools, pure Python stdlib, zero dependencies, exit codes usable as pipeline gates.
+
+| 工具 Tool | 干什么 What it does |
+| --- | --- |
+| `tools/prompt_builder.py` | 锚点/场景/动作/时长 → 硬参数化提示词+验收清单 |
+| `tools/roi_gate.py` | 保本 ROI 门禁 + 口播字速校验 |
+| `tools/scene_planner.py` | 动画短片场次/关键帧规划 |
+| `tools/realism_linter.py` | 真人感提示词生成前检查 |
+| `tools/style_router.py` | 讲解视频风格族路由+五道门 |
+| `tools/case_gate.py` | 爆款案例证据评分门 |
+| `tools/brand_gate.py` | 发布片品牌单门禁 |
+| `tools/gap_lint.py` | 口播听写空档/重录/口气词检查 |
+| `tools/engine_router.py` | 火柴人 A 模型 / B 代码引擎路由 |
 
 ## 亮点 / Highlights
 
@@ -223,6 +270,12 @@ python3 tools/prompt_builder.py \
 - X @tubufanX、Wake 的公开帖 — 角色资产库与分段验收思路
 - sonlovinbot-team/Muse-animated-short-film（MIT）— 动画短片场次/关键帧思路：https://github.com/sonlovinbot-team/Muse-animated-short-film
 - X @leaf_sanren 长文 + AllenZhan0707/douyin-ai-ecommerce-skill（MIT）— 抖音带货三级卖点/8套结构/测ROI 方法：https://github.com/AllenZhan0707/douyin-ai-ecommerce-skill
+
+## 反馈 / Feedback
+
+用上了、踩坑了、或有想补的技能，欢迎开 Issue 说清你的 AI 工具和题材；提 PR 前请先看[红线](#红线--ground-rules)。如果这个包帮你少重做了一条视频，点个 ⭐ 让更多做 AI 短视频的人看到它。
+
+Issues welcome — tell us your AI tool and use case. If this pack saved you one re-generation, a ⭐ helps other AI-video creators find it.
 
 ## License
 
