@@ -1,14 +1,14 @@
 # AI Video Skill Pack · AI 短视频全流程技能包
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![Skills](https://img.shields.io/badge/skills-12-blue.svg)
-![Tools](https://img.shields.io/badge/tools-9-orange.svg)
+![Skills](https://img.shields.io/badge/skills-13-blue.svg)
+![Tools](https://img.shields.io/badge/tools-10-orange.svg)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)
 ![Bilingual](https://img.shields.io/badge/docs-中文%20%2F%20English-lightgrey.svg)
 
-**人物每条视频长得不一样、提示词像散文画面乱晃、生成完才发现脸崩整条重做——这个包专治这三件事。** 十二套实战方法打通成一条流水线，配九个零依赖小工具，装进任意 AI Agent 就能用，不绑定任何模型厂商。
+**人物每条视频长得不一样、提示词像散文画面乱晃、生成完才发现脸崩整条重做——这个包专治这三件事。** 十三套实战方法打通成一条流水线，配十个零依赖小工具，装进任意 AI Agent 就能用，不绑定任何模型厂商。
 
-**Same face in every clip, prompts with numbers instead of prose, and glitches caught per segment — not after full generation.** Twelve field-tested skills joined into one pipeline, plus nine zero-dependency tools. Works with any AI agent; not tied to any model vendor.
+**Same face in every clip, prompts with numbers instead of prose, and glitches caught per segment — not after full generation.** Thirteen field-tested skills joined into one pipeline, plus ten zero-dependency tools. Works with any AI agent; not tied to any model vendor.
 
 ```bash
 git clone https://github.com/chenxin1211/ai-video-skill-pack.git
@@ -37,10 +37,11 @@ python3 ai-video-skill-pack/tools/prompt_builder.py --example   # 30 秒看它�
 | [viral-hook-launch](skills/viral-hook-launch/SKILL.md) | 7 秒发布钩子片：logo 锚点+快慢切+落版 / Seven-second launch hook films |
 | [talking-head-edit](skills/talking-head-edit/SKILL.md) | 真人口播剪辑：听写定剪点+复听对字 / Edit real talking-head footage by transcript |
 | [stickman-video](skills/stickman-video/SKILL.md) | 无脸火柴人双引擎，日更零视频额度路线 / Faceless stickman, model or code engine |
+| [digital-human-koubo](skills/digital-human-koubo/SKILL.md) | 数字人口播：定稿图首尾帧同图+7维声音锁+逐字校验 / Digital-human talking head, same-image loop + 7-dim voice lock |
 
 ## 工具一览 / Tools
 
-九个原创工具，纯 Python 标准库、零依赖，退出码可接流水线门禁。Nine original tools, pure Python stdlib, zero dependencies, exit codes usable as pipeline gates.
+十个原创工具，纯 Python 标准库、零依赖，退出码可接流水线门禁。Ten original tools, pure Python stdlib, zero dependencies, exit codes usable as pipeline gates.
 
 | 工具 Tool | 干什么 What it does |
 | --- | --- |
@@ -53,6 +54,7 @@ python3 ai-video-skill-pack/tools/prompt_builder.py --example   # 30 秒看它�
 | `tools/brand_gate.py` | 发布片品牌单门禁 |
 | `tools/gap_lint.py` | 口播听写空档/重录/口气词检查 |
 | `tools/engine_router.py` | 火柴人 A 模型 / B 代码引擎路由 |
+| `tools/storyboard_lint.py` | 数字人口播分镜逐字/时长校验 |
 
 ## 亮点 / Highlights
 
@@ -68,15 +70,17 @@ python3 ai-video-skill-pack/tools/prompt_builder.py --example   # 30 秒看它�
 - **7 秒发布钩子片**（2026-12-28 新增）：网站/App/GitHub 项目发布片，品牌单先行、logo 居中锚点、场景先快后慢切、名称落版，附竖屏 9:16 改造与 `tools/brand_gate.py` 品牌门禁（名称/logo/品牌色/截图/版权/闪烁/音频声明，退出码 0/1/2）。
 - **真人口播剪辑**（2026-12-29 新增）：听写带时间戳→定剪点→叠化拼剪→复听对字→竖屏排版/双语字幕→配乐让位→自检，附 `tools/gap_lint.py` 查空档/重录/口气词。
 - **无脸火柴人视频**（2026-12-29 新增）：先选引擎再开工——A 模型引擎烧视频额度换流畅动作，B 代码引擎分层资产本地渲染零视频额度适合日更；大纲批准+20秒样片两道门，附 `tools/engine_router.py` 按时长/额度/日更路由。
+- **数字人口播**（2026-12-30 新增）：一张定稿图+一篇口播稿，首尾帧同图闭环、7 维声音锁定、少段数优先、生成前 7 项硬确认、尾帧收口（嘴闭合/手回位/停顿 0.5s/末帧不闭眼），附 `tools/storyboard_lint.py` 逐字与单段时长校验。
 - **方法论 + 小工具，零依赖**：技能是 Markdown 文件，任何支持 Skill / 系统提示词的 Agent 都能用；附带纯标准库的提示词生成工具，量测只用 ffmpeg/ffprobe。
 
 ## 我们新增了什么 / What's New in This Integration
 
 市面上的同类分享大多是单个 skill 各管一段：锁脸的只讲锁脸、写提示词的只讲提示词，中间怎么衔接靠自己摸。这个整合包新增的是把它们打通成一条能直接跑的链路，并补上原分享里没有的工具：
 
-- **十二技能打通一条流水线**：锁脸资产库 → 硬参数化提示词 → UGC 七步 / 真人感检查 / 分段验收 → 抖音带货测 ROI，叙事动画与无脸讲解各有专线，上一环的产出（资产图、锚点、尾帧）直接是下一环的输入，顺序和验收门都写死了，不用自己拼。
+- **十三技能打通一条流水线**：锁脸资产库 → 硬参数化提示词 → UGC 七步 / 真人感检查 / 分段验收 → 抖音带货测 ROI，叙事动画与无脸讲解各有专线，上一环的产出（资产图、锚点、尾帧）直接是下一环的输入，顺序和验收门都写死了，不用自己拼。
 - **提示词生成工具 `tools/prompt_builder.py`**（本包原创，纯标准库零依赖）：输入人物锚点、场景、动作、时长，自动输出带坐标/百分比/秒数的结构化提示词——时长自动切 ≤10 秒分段并标注尾帧衔接，景别预设（全身/中景/特写）自动换算面部占比、眼线位置、眨眼间隔；附带逐帧验收清单。支持参数式、交互式和 JSON 输出。
 - **中英双语 README + 可直接改的示例**：手势舞、UGC 带货两个完整示例，换题材改锚点就能用。
+- **数字人口播线补齐（2026-12-30）**：原十二技能管真人带货/剪辑，缺「定稿图+口播稿→多段数字人口播成片」窄链路。新增 `skills/digital-human-koubo`（首尾帧同图、7 维声音锁、少段数、生成前硬确认、拼音定向修复、接缝核验；方法论源 towardsyoung/muse-digital-human，未复制其脚本/提示词，其根目录无 LICENSE 故只学方法并注明）；原创 `tools/storyboard_lint.py`（纯标准库）：查单段 4–30s 与各段拼接逐字一致，退出码 0/1/2。
 - **火柴人线补齐（2026-12-29）**：原十一技能缺无脸动画日更线（讲解线偏图表、叙事线偏故事片）。新增 `skills/stickman-video`（A/B 双引擎选型、两道批准门、人物锚点、商标风格与素材授权警告，方法论源 doorlessai/stickman-video-director MIT 15206星，未复制其脚本/音效库）；原创 `tools/engine_router.py`（纯标准库）：按时长/视频额度/日更/流畅度推荐引擎并输出批准门清单，支持 `--json`。
 - **口播剪辑补齐（2026-12-29）**：原十技能管生成，缺真人录完之后的剪辑段。新增 `skills/talking-head-edit`（听写→剪点→叠化→复听对字→排版→混音→自检，方法论源 lishanglong90/koubou-video-edit MIT 235星，未复制其脚本/模型/录音）；原创 `tools/gap_lint.py`（纯标准库）：吃听写分段 JSON 报≥1秒空档、疑似重录、口气词密度，退出码 0/1/2。
 - **讲解线补齐（2026-12-26）**：原七技能全是生成式人物/带货/叙事，缺无脸科普与毕设演示这类「文字数字必须准」的确定性代码视频。新增 `skills/explainer-video`（生成 vs 代码渲染判定、风格选型表、关键帧重叠/安全边距门禁，方法论源 doorlessai/explainer-video MIT 6.4k星，未复制其模板代码）；原创 `tools/style_router.py`（纯标准库）：按题材输出风格族、概念节拍数与五道验收门，支持 `--json`。
@@ -90,7 +94,7 @@ Most existing shares cover one stage each. This pack's addition is the joined-up
 
 ## 快速开始 / Quick Start
 
-1. 把 `skills/` 下十二个 `SKILL.md` 装进你的 Agent（或拼进系统提示词）。
+1. 把 `skills/` 下十三个 `SKILL.md` 装进你的 Agent（或拼进系统提示词）。
 2. 第一次做人物：先跑 `skills/character-lock` 建角色资产库，验收通过再往下。
 3. 写提示词时套 `skills/measurable-prompt` 的参数化规则，或直接用工具生成：
 
@@ -119,6 +123,7 @@ skills/
   viral-hook-launch/     # 7秒发布片：品牌单+logo锚点+快慢切+落版
   talking-head-edit/     # 真人口播剪辑：听写/剪点/复听对字/自检
   stickman-video/        # 无脸火柴人：双引擎选型/两道批准门/锚点
+  digital-human-koubo/   # 数字人口播：定稿图锚定/7维声音锁/逐字校验
 examples/
   gesture-dance.md       # 示例：手势舞人物母版 + 分段提示词
   ugc-product.md         # 示例：UGC 带货口播分镜
@@ -132,6 +137,7 @@ tools/
   brand_gate.py          # 发布片品牌门禁（--name/--logo/--color/--rights-owned）
   gap_lint.py            # 口播听写检查：空档/重录/口气词（segs.json）
   engine_router.py       # 火柴人引擎路由：时长/额度/日更→A模型/B代码
+  storyboard_lint.py     # 数字人口播分镜校验：逐字一致/单段4-30s
 ```
 
 ## 怎么用 / How to Use
@@ -151,7 +157,7 @@ This pack is **not an AI model and is not tied to any vendor**. The skills are M
 ### 前置条件 / Prerequisites
 
 - 用法一：一个支持 Skill 或项目规则文件的 Agent（如 Muse、Cursor、Codex）。
-- 用法二：任意能聊天的 AI，零安装；建议用上下文较长的模型，十二个技能全文一次喂完不截断。
+- 用法二：任意能聊天的 AI，零安装；建议用上下文较长的模型，十三个技能全文一次喂完不截断。
 - 用法三：本机装有 Python 3（`python3 --version` 能输出版本号即可），工具零第三方依赖。
 - 三种用法最后都要接一个 AI 图片/视频生成工具出片；本包负责"怎么指挥"，不负责生成本身。
 
@@ -200,7 +206,7 @@ AI：已就绪。
 AI：<按规范输出带坐标/百分比/秒数的提示词>
 ```
 
-把 AI 输出的提示词复制到你的视频生成工具里生成即可。想换技能就开新对话、粘贴另一份 `SKILL.md`；十二个技能也可以拼在一起一次粘贴，让 AI 按流水线顺序执行。
+把 AI 输出的提示词复制到你的视频生成工具里生成即可。想换技能就开新对话、粘贴另一份 `SKILL.md`；十三个技能也可以拼在一起一次粘贴，让 AI 按流水线顺序执行。
 
 ### 用法三：本地工具生成提示词（不依赖聊天 AI）
 
@@ -236,8 +242,8 @@ python3 tools/prompt_builder.py \
 **生成的提示词放进视频工具效果不好？**
 先查三件事：机位有没有写死（固定机位/焦距）、动作幅度有没有给上限百分比、负面词有没有带上（变形手、多余手指、脸部漂移等）。参数化提示词的价值在可复现，一次只改一个参数对比效果，不要整段重写。
 
-**十二个技能必须全用吗？**
-不用。只写提示词就用 measurable-prompt（或本地工具）；只做带货口播用 ugc-video；人物要长期复用才需要 character-lock 建库；长片才需要 acceptance-pipeline 分段验收；抖音带货选品和测 ROI 用 douyin-ai-commerce；讲故事的动画短片用 animated-short-film；视频太完美像广告用 ugc-realism 先扫一遍；科普讲解、毕设演示这类文字数字必须准的，用 explainer-video 走代码渲染；抄网上爆款提示词前先用 seedance-evidence + case_gate.py 过证据门；给自己产品做 7 秒发布片用 viral-hook-launch + brand_gate.py；真人录完剪口播用 talking-head-edit + gap_lint.py；无脸火柴人日更用 stickman-video + engine_router.py 先选引擎。
+**十三个技能必须全用吗？**
+不用。只写提示词就用 measurable-prompt（或本地工具）；只做带货口播用 ugc-video；人物要长期复用才需要 character-lock 建库；长片才需要 acceptance-pipeline 分段验收；抖音带货选品和测 ROI 用 douyin-ai-commerce；讲故事的动画短片用 animated-short-film；视频太完美像广告用 ugc-realism 先扫一遍；科普讲解、毕设演示这类文字数字必须准的，用 explainer-video 走代码渲染；抄网上爆款提示词前先用 seedance-evidence + case_gate.py 过证据门；给自己产品做 7 秒发布片用 viral-hook-launch + brand_gate.py；真人录完剪口播用 talking-head-edit + gap_lint.py；无脸火柴人日更用 stickman-video + engine_router.py 先选引擎；定稿图做数字人口播用 digital-human-koubo + storyboard_lint.py 先校验分镜。
 
 ## 示例流程 / Example Flow
 
@@ -259,6 +265,7 @@ python3 tools/prompt_builder.py \
 
 本包为原创整合重写，方法灵感来自以下公开分享（非商用协议内容仅提炼通用方法，未复制文本）：
 
+- towardsyoung/muse-digital-human（根目录无 LICENSE，只提炼通用方法）— 数字人口播首尾帧同图/7维声音锁/逐字校验思路：https://github.com/towardsyoung/muse-digital-human
 - doorlessai/stickman-video-director（MIT）— 无脸火柴人双引擎/20风格/样片门思路：https://github.com/doorlessai/stickman-video-director
 - lishanglong90/koubou-video-edit（MIT）— 口播剪辑听写/剪点/复听对字/自检思路：https://github.com/lishanglong90/koubou-video-edit
 - atharvamhaske/viral-hook-launch（MIT）— 7 秒发布片 logo 锚点/快慢切/品牌单思路：https://github.com/atharvamhaske/viral-hook-launch
